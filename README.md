@@ -1,17 +1,63 @@
-# recipe_explorer
+# Recipe Explorer App
 
-A new Flutter project.
+## About the Project
+Recipe Explorer is a Flutter mobile application that helps users discover, search, and save their favourite recipes.
 
-## Getting Started
+## Student Information
+- **Name:** Paudel Prakriti
+- **Student ID:** 2025691127
+- **University:** Kyungsung University
+- **Department:** Global IT Engineering
 
-This project is a starting point for a Flutter application.
+## Technologies Used
+- Flutter
+- Dart
+- Android Studio / VS Code
+- Shared Preferences
+- Recipe API
 
-A few resources to get you started if this is your first Flutter project:
+## Features
+- Browse meal categories
+- View different recipes
+- View recipe details
+- Search recipes by name
+- Add and remove favourite recipes
+- Save favourite recipes locally
+- Bottom navigation
+- Loading and error handling
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## App Screenshots
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Home Screen
+![Home Screen](assets/screenshots/home.jpg)
+
+### Categories
+![Categories](assets/screenshots/categories.jpg)
+
+### Recipe Details
+![Recipe Details](assets/screenshots/recipe.jpg)
+
+### Favourite Recipes
+![Favourite Recipes](assets/screenshots/favourite.jpg)
+
+## How to Run the Project
+
+1. Clone the repository.
+2. Open the project in VS Code or Android Studio.
+3. Install the dependencies:
+
+```bash
+flutter pub get
+```
+
+4. Run the application:
+
+```bash
+flutter run
+```
+
+## Flutter Version
+Flutter 3.47.4
+
+## Project
+Recipe Explorer – Flutter Final Project
