@@ -47,7 +47,7 @@ class Meal {
   }
 
   Map<String, dynamic> toJson() {
-    return {
+    final json = <String, dynamic>{
       'idMeal': id,
       'strMeal': name,
       'strMealThumb': imageUrl,
@@ -55,9 +55,16 @@ class Meal {
       'strCategory': category,
       'strArea': area,
     };
+
+    for (var i = 0; i < ingredients.length; i++) {
+      json['strIngredient${i + 1}'] = ingredients[i];
+    }
+
+    return json;
   }
 
   factory Meal.fromSavedJson(Map<String, dynamic> json) {
     return Meal.fromJson(json);
   }
 }
+
