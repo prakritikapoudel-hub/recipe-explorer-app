@@ -38,10 +38,28 @@ class _MealCardState extends State<MealCard> {
                   Image.network(
                     widget.meal.imageUrl,
                     fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) {
+                      if (progress == null) {
+                        return child;
+                      }
+
+                      return const ColoredBox(
+                        color: Color(0xFFF1E7DE),
+                        child: Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      );
+                    },
                     errorBuilder: (context, error, stackTrace) {
                       return const ColoredBox(
                         color: Color(0xFFF1E7DE),
-                        child: Icon(Icons.restaurant, size: 48),
+                        child: Center(
+                          child: Icon(
+                            Icons.restaurant,
+                            size: 48,
+                            color: Color(0xFF6D351D),
+                          ),
+                        ),
                       );
                     },
                   ),
