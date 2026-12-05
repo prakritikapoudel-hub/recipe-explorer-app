@@ -1,3 +1,4 @@
+
 # Recipe Explorer App
 
 ## About the Project
@@ -14,7 +15,7 @@ Recipe Explorer is a Flutter mobile application that helps users discover, searc
 - Dart
 - Android Studio / VS Code
 - Shared Preferences
-- Recipe API
+- TheMealDB API
 
 ## Features
 - Browse meal categories
@@ -25,6 +26,10 @@ Recipe Explorer is a Flutter mobile application that helps users discover, searc
 - Save favourite recipes locally
 - Bottom navigation
 - Loading and error handling
+- Retry loading recipes
+- Pull to refresh
+- Recent search history
+- Ingredient checklist
 
 ## App Screenshots
 
@@ -58,6 +63,12 @@ flutter run
 
 ## Flutter Version
 Flutter 3.47.4
+
+## Developer
+**Paudel Prakriti**  
+Student ID: 2025691127  
+Kyungsung University  
+Global IT Engineering
 
 ## Project
 Recipe Explorer – Flutter Final Project
