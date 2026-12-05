@@ -27,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       categories = service.getCategories();
     });
+    await categories;
   }
 
   void showAboutDialogBox() {
@@ -209,11 +210,31 @@ class _HomeScreenState extends State<HomeScreen> {
                                     category.imageUrl,
                                     width: double.infinity,
                                     fit: BoxFit.cover,
+                                    loadingBuilder:
+                                        (context, child, progress) {
+                                      if (progress == null) {
+                                        return child;
+                                      }
+
+                                      return const ColoredBox(
+                                        color: Color(0xFFF1E7DE),
+                                        child: Center(
+                                          child:
+                                              CircularProgressIndicator(),
+                                        ),
+                                      );
+                                    },
                                     errorBuilder:
                                         (context, error, stackTrace) {
-                                      return const Icon(
-                                        Icons.restaurant,
-                                        size: 55,
+                                      return const ColoredBox(
+                                        color: Color(0xFFF1E7DE),
+                                        child: Center(
+                                          child: Icon(
+                                            Icons.restaurant,
+                                            size: 55,
+                                            color: Color(0xFF6D351D),
+                                          ),
+                                        ),
                                       );
                                     },
                                   ),
