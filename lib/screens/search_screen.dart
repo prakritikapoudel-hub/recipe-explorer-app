@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/meal.dart';
 import '../services/meal_service.dart';
@@ -17,9 +18,67 @@ class _SearchScreenState extends State<SearchScreen> {
   final MealService service = MealService();
   final TextEditingController controller = TextEditingController();
 
+  static const String recentSearchesKey = 'recent_searches';
+
   List<Meal> meals = [];
+  List<String> recentSearches = [];
+
   bool isLoading = false;
   String? errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    loadRecentSearches();
+  }
+
+  Future<void> loadRecentSearches() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedSearches = prefs.getStringList(recentSearchesKey) ?? [];
+
+      if (!mounted) return;
+
+      setState(() {
+        recentSearches = savedSearches;
+      });
+    } catch (_) {
+      // Recent searches are optional.
+    }
+  }
+
+  Future<void> addRecentSearch(String query) async {
+    final updatedSearches = [
+      query,
+      ...recentSearches.where(
+        (item) => item.toLowerCase() != query.toLowerCase(),
+      ),
+    ].take(5).toList();
+
+    setState(() {
+      recentSearches = updatedSearches;
+    });
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(recentSearchesKey, updatedSearches);
+    } catch (_) {
+      // Searching still works if saving fails.
+    }
+  }
+
+  Future<void> clearRecentSearches() async {
+    setState(() {
+      recentSearches = [];
+    });
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(recentSearchesKey);
+    } catch (_) {
+      // The visible list is already cleared.
+    }
+  }
 
   Future<void> searchMeals() async {
     final query = controller.text.trim();
@@ -37,6 +96,8 @@ class _SearchScreenState extends State<SearchScreen> {
       errorMessage = null;
       meals = [];
     });
+
+    await addRecentSearch(query);
 
     try {
       final results = await service.searchMeals(query);
@@ -125,14 +186,8 @@ class _SearchScreenState extends State<SearchScreen> {
                             style: const TextStyle(fontSize: 16),
                           ),
                         )
-                      : meals.isEmpty
-                          ? const Center(
-                              child: Text(
-                                'Search your favorite recipes!',
-                                style: TextStyle(fontSize: 16),
-                              ),
-                            )
-                          : GridView.builder(
+                      : meals.isNotEmpty
+                          ? GridView.builder(
                               itemCount: meals.length,
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
@@ -157,7 +212,55 @@ class _SearchScreenState extends State<SearchScreen> {
                                   },
                                 );
                               },
-                            ),
+                            )
+                          : recentSearches.isEmpty
+                              ? const Center(
+                                  child: Text(
+                                    'Search your favorite recipes!',
+                                    style: TextStyle(fontSize: 16),
+                                  ),
+                                )
+                              : Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          'Recent Searches',
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        TextButton(
+                                          onPressed: clearRecentSearches,
+                                          child: const Text('Clear all'),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: recentSearches.map((query) {
+                                        return ActionChip(
+                                          avatar: const Icon(
+                                            Icons.history,
+                                            size: 18,
+                                          ),
+                                          label: Text(query),
+                                          onPressed: () {
+                                            controller.text = query;
+                                            searchMeals();
+                                          },
+                                        );
+                                      }).toList(),
+                                    ),
+                                  ],
+                                ),
             ),
           ],
         ),
