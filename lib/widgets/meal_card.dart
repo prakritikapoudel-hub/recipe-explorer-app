@@ -39,9 +39,7 @@ class _MealCardState extends State<MealCard> {
                     widget.meal.imageUrl,
                     fit: BoxFit.cover,
                     loadingBuilder: (context, child, progress) {
-                      if (progress == null) {
-                        return child;
-                      }
+                      if (progress == null) return child;
 
                       return const ColoredBox(
                         color: Color(0xFFF1E7DE),
@@ -79,11 +77,25 @@ class _MealCardState extends State<MealCard> {
                           color: favorite ? Colors.red : Colors.black87,
                         ),
                         onPressed: () async {
+                          final messenger =
+                              ScaffoldMessenger.of(context);
+
                           await FavoritesStorage.toggle(widget.meal);
 
-                          if (mounted) {
-                            setState(() {});
-                          }
+                          if (!mounted) return;
+
+                          setState(() {});
+
+                          messenger.showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                favorite
+                                    ? 'Removed from favourites'
+                                    : 'Added to favourites ❤️',
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
                         },
                       ),
                     ),
