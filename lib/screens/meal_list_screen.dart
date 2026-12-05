@@ -25,7 +25,17 @@ class _MealListScreenState extends State<MealListScreen> {
   @override
   void initState() {
     super.initState();
+    loadMeals();
+  }
+
+  void loadMeals() {
     meals = service.getMealsByCategory(widget.category);
+  }
+
+  void retryLoading() {
+    setState(() {
+      loadMeals();
+    });
   }
 
   @override
@@ -44,8 +54,28 @@ class _MealListScreenState extends State<MealListScreen> {
           }
 
           if (snapshot.hasError) {
-            return const Center(
-              child: Text('Could not load recipes. Please try again.'),
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    size: 50,
+                    color: Colors.red,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Could not load recipes. Please try again.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                    onPressed: retryLoading,
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Try Again'),
+                  ),
+                ],
+              ),
             );
           }
 
