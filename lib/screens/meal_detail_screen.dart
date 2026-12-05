@@ -17,6 +17,8 @@ class MealDetailScreen extends StatefulWidget {
 }
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
+  final Set<int> checkedIngredients = {};
+
   @override
   Widget build(BuildContext context) {
     final meal = widget.meal;
@@ -52,6 +54,16 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               width: double.infinity,
               height: 250,
               fit: BoxFit.cover,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+
+                return const SizedBox(
+                  height: 250,
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              },
               errorBuilder: (_, _, _) {
                 return const SizedBox(
                   height: 250,
@@ -92,24 +104,46 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                   const SizedBox(height: 10),
                   if (meal.ingredients.isEmpty)
                     const Text('No ingredients available.')
-                  else
-                    ...meal.ingredients.map(
-                      (ingredient) => Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 5),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(
-                              Icons.check_circle,
-                              color: Colors.green,
-                              size: 19,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(child: Text(ingredient)),
-                          ],
-                        ),
-                      ),
+                  else ...[
+                    Text(
+                      '${checkedIngredients.length} of ${meal.ingredients.length} ingredients selected',
+                      style: const TextStyle(color: Colors.grey),
                     ),
+                    const SizedBox(height: 8),
+                    LinearProgressIndicator(
+                      value: checkedIngredients.length /
+                          meal.ingredients.length,
+                      minHeight: 6,
+                    ),
+                    const SizedBox(height: 12),
+                    ...List.generate(meal.ingredients.length, (index) {
+                      final isChecked = checkedIngredients.contains(index);
+
+                      return CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(
+                          meal.ingredients[index],
+                          style: TextStyle(
+                            decoration: isChecked
+                                ? TextDecoration.lineThrough
+                                : null,
+                            color: isChecked ? Colors.grey : null,
+                          ),
+                        ),
+                        value: isChecked,
+                        onChanged: (value) {
+                          setState(() {
+                            if (value == true) {
+                              checkedIngredients.add(index);
+                            } else {
+                              checkedIngredients.remove(index);
+                            }
+                          });
+                        },
+                      );
+                    }),
+                  ],
                   const SizedBox(height: 25),
                   const Text(
                     'Instructions',
