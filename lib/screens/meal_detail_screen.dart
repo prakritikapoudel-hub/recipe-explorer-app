@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
@@ -7,10 +6,7 @@ import '../services/favorites_storage.dart';
 class MealDetailScreen extends StatefulWidget {
   final Meal meal;
 
-  const MealDetailScreen({
-    super.key,
-    required this.meal,
-  });
+  const MealDetailScreen({super.key, required this.meal});
 
   @override
   State<MealDetailScreen> createState() => _MealDetailScreenState();
@@ -59,17 +55,13 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
                 return const SizedBox(
                   height: 250,
-                  child: Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: Center(child: CircularProgressIndicator()),
                 );
               },
               errorBuilder: (_, _, _) {
                 return const SizedBox(
                   height: 250,
-                  child: Center(
-                    child: Icon(Icons.restaurant, size: 70),
-                  ),
+                  child: Center(child: Icon(Icons.restaurant, size: 70)),
                 );
               },
             ),
@@ -88,19 +80,19 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                   const SizedBox(height: 10),
                   Text(
                     '${meal.category} • ${meal.area}',
-                    style: const TextStyle(
-                      fontSize: 15,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 15, color: Colors.grey),
                   ),
                   const SizedBox(height: 25),
-                  const Text(
-                    'Ingredients',
-                    style: TextStyle(
+
+                  // Show the total number of ingredients
+                  Text(
+                    'Ingredients (${meal.ingredients.length})',
+                    style: const TextStyle(
                       fontSize: 21,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+
                   const SizedBox(height: 10),
                   if (meal.ingredients.isEmpty)
                     const Text('No ingredients available.')
@@ -111,8 +103,8 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                     ),
                     const SizedBox(height: 8),
                     LinearProgressIndicator(
-                      value: checkedIngredients.length /
-                          meal.ingredients.length,
+                      value:
+                          checkedIngredients.length / meal.ingredients.length,
                       minHeight: 6,
                     ),
                     const SizedBox(height: 12),
@@ -147,20 +139,14 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                   const SizedBox(height: 25),
                   const Text(
                     'Instructions',
-                    style: TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
                   Text(
                     meal.instructions.isEmpty
                         ? 'No instructions available.'
                         : meal.instructions,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      height: 1.6,
-                    ),
+                    style: const TextStyle(fontSize: 16, height: 1.6),
                   ),
                 ],
               ),
